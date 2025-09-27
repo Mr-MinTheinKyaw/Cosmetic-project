@@ -1,0 +1,74 @@
+CREATE DATABASE BeautyDiary
+
+DROP TABLE tblcustomer;
+CREATE TABLE tblcustomer
+(
+	customer_id varchar(30) Not	Null PRIMARY KEY,
+	Name varchar (30),
+    phone varchar (30),
+    email varchar (30),
+    password varchar (30),
+    address varchar(30),
+    City varchar(50),
+    State varchar(2),
+    ZipCode int
+);
+
+INSERT INTO tblcustomer VALUES ('C-001','su su','su@gmail.com','QX2C+R53, Pa Daet Sub-district, Mueang Chiang Mai District','thailand','Chiang Mai','50100'
+');
+INSERT INTO tblcustomer VALUES ('C-002','aung','ag@gmail.com','หมู่ที่ 6 111 Mae Hia, Mueang Chiang Mai District','thailand','Chiang Mai','50100'
+);
+INSERT INTO tblcustomer VALUES ('C-002','aung','ag@gmail.com','หมู่ที่ 6 111 Mae Hia, Mueang Chiang Mai District','thailand','Chiang Mai','50100'
+);
+
+DROP TABLE tblcustomer;
+
+CREATE TABLE tblitem
+(
+	itemid int AUTO_INCREMENT PRIMARY,
+	itemname varchar (20),
+    price int,
+    qty int,
+    image varchar(100),
+    description varchar(100)
+);
+
+INSERT INTO tblitem (itemname,price,qty,image,description) VALUES ('Eyesmakeup','200','30','imag1.jpg','aeiou');
+INSERT INTO tblitem VALUES ('I-001','Eyesmakeup', 10000);
+INSERT INTO tblitem VALUES ('I-002','Lipmakeup', 5000);
+INSERT INTO tblitem VALUES ('I-003','Facemakeup', 10000);
+INSERT INTO tblitem VALUES ('I-004','giftset', 15000);
+
+
+
+CREATE TABLE tblsale
+(
+    saleid varhcar(30) not null primary key,
+    date varchar(30),
+    customer_id varchar(30),
+    totalamt varchar(30),
+    status varchar(50),
+    FOREIGN KEY (customer_id) REFERENCES tblcustomer (customer_id)
+);
+
+INSERT INTO tblsale (date,customer_id,totalamt,status) VALUES ('Eyesmakeup','200','30','imag1.jpg','aeiou');
+INSERT INTO tblsale VALUES ('I-001','Eyesmakeup', 10000);
+
+
+CREATE TABLE tblsaledetail
+(
+    saleid varchar(30) not null,
+    itemid int AUTO_INCREMENT ,
+    qty int,
+    amt int,
+    Foreign Key (saleid) References tblsale(saleid),
+    Foreign Key (itemid) References tblitem(itemid)
+);
+
+CREATE TABLE tbladmin(
+AdminID int AUTO_INCREMENT PRIMARY,
+Name varchar(30),
+PASSWORD varchar(30),
+Phone varchar(30),
+Email varchar(30)
+);

@@ -1,0 +1,37 @@
+CREATE DATABASE dbsale6_2024;
+
+drop table tblsupplier;
+CREATE TABLE tblsupplier
+(
+	suppid int AUTO_INCREMENT PRIMARY KEY,
+	name varchar (30) ,
+	phone varchar (20),
+	email varchar (20),
+	gender varchar(20),
+	address varchar(30)
+);
+
+
+ALTER TABLE tblsupplier
+ADD address varchar(30)
+
+INSERT INTO tblcus (name,phone,email) VALUES ('Mya', '888','mya@gmail.com');
+
+
+CREATE TABLE tblcuslogin
+(
+	suppid int AUTO_INCREMENT PRIMARY KEY,
+	name varchar (30) ,
+	email varchar (20),
+);
+
+
+CREATE TABLE tblitem
+(
+	itemid int AUTO_INCREMENT PRIMARY KEY,
+	name varchar (30) ,
+	price int,
+	qty int,
+	image varchar(20),
+	des varchar(30)
+);
